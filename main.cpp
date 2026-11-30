@@ -5,4 +5,5 @@ using namespace std;
 
 int main() {
     cout<<"Hellos"<<endl;
+    cout<<"byess"<<endl;
 }
