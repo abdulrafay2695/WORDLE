@@ -2,8 +2,25 @@
 #include<string>
 #include<fstream>
 using namespace std;
-
-int main() {
-    cout<<"Hellos"<<endl;
-    cout<<"byess"<<endl;
+string trimword(string s){
+int start=0 ;
+int end=-1;
+string result;
+for (int i=0; i<s.length(); i++) {
+    if (s[i] != ' '&& s[i] != '\t'&& s[i] != '\r') {
+        start = i;
+        break;
+    }
 }
+for (int i=s.length(); i>=0; i--) {
+    if (s[i] != ' '&& s[i] != '\t'&& s[i] != '\r') {
+        end = i;
+        break;
+    }
+}
+for (int i=start; i<=end; i++) {
+    result=result +s[i];
+}
+    return result;
+}
+
