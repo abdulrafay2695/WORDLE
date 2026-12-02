@@ -24,3 +24,14 @@ for (int i=start; i<=end; i++) {
     return result;
 }
 
+string toUpperWord(string s) {
+    string result;
+
+    for (int i=0; i<s.length(); i++) {
+        result += toupper(s[i]);
+    }
+    return result;
+
+}
+
+
