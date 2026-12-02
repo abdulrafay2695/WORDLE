@@ -45,3 +45,13 @@ bool isfiveletters(string str) {
     }
     return false;
 }
+bool isInList(string word, string words[], int count) {
+    for (int i=0; i<count; i++) {
+        if (words[i] == word) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
