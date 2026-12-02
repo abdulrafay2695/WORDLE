@@ -23,7 +23,6 @@ for (int i=start; i<=end; i++) {
 }
     return result;
 }
-
 string toUpperWord(string s) {
     string result;
 
@@ -31,9 +30,18 @@ string toUpperWord(string s) {
         result += toupper(s[i]);
     }
     return result;
-
-
-
 }
+bool isfiveletters(string str) {
+  str=  toUpperWord(str);
+    if (str.length() == 5 ) {
+        for (int i=0; i<str.length(); i++) {
+            if (str[i]>='A' && str[i]<='Z') {
+                continue;
+            }
+            return false;
+            }
+        return true;
 
-
+    }
+    return false;
+}
