@@ -1,6 +1,8 @@
 #include<iostream>
 #include<string>
 #include<fstream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 const int maxWords=594;
@@ -87,3 +89,9 @@ int loadwords(string filename ,string words[]) {
       }
     return i;
 }
+
+string pickRandomWord(string words[], int count) {
+    int i = rand() % count;
+    return words[i];
+}
+
