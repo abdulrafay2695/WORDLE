@@ -58,32 +58,32 @@ bool isInList(string word, string words[], int count) {
     return false;
 }
 int loadwords(string filename ,string words[]) {
-
     ifstream infile(filename);
     if (!infile) {
         cout<<"Unable to open file"<<endl;
-         return 0;
+        return 0;
     }
     int i=0;
     int line=0;
     string text;
-      while (getline(infile,text)) {
-          line++;
-          text=trimword(text);
-         text=toUpperWord(text);
-          if (text=="") {
-              continue;
-          }
-          if (isfiveletters(text)) {
-              if (line<=maxWords) {
-                 words[i]=text;
-                  i++;
-              }
+    while (getline(infile,text)) {
+        line++;
+        text=trimword(text);
+        text=toUpperWord(text);
+        if (text=="") {
+            continue;
+        }
+        if (isfiveletters(text)) {
+            if (line<=maxWords) {
+                words[i]=text;
+                i++;
+            }
 
-          }
-          else {
-              cout<<"warning: line "<<line<<"skipped"<<text<<endl;
-          }
-      }
+        }
+        else {
+            cout<<"warning: line "<<line<<"skipped"<<text<<endl;
+        }
+    }
     return i;
 }
+
