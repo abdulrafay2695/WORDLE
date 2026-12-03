@@ -2,6 +2,9 @@
 #include<string>
 #include<fstream>
 using namespace std;
+
+const int maxWords=594;
+
 string trimword(string s){
 int start=0 ;
 int end=-1;
@@ -45,12 +48,42 @@ bool isfiveletters(string str) {
     }
     return false;
 }
+
 bool isInList(string word, string words[], int count) {
-    for (int i=0;   i<count; i++) {
+    for (int i=0; i<count; i++) {
         if (words[i] == word) {
             return true;
         }
     }
     return false;
 }
+int loadwords(string filename ,string words[]) {
 
+    ifstream infile(filename);
+    if (!infile) {
+        cout<<"Unable to open file"<<endl;
+         return 0;
+    }
+    int i=0;
+    int line=0;
+    string text;
+      while (getline(infile,text)) {
+          line++;
+          text=trimword(text);
+         text=toUpperWord(text);
+          if (text=="") {
+              continue;
+          }
+          if (isfiveletters(text)) {
+              if (line<=maxWords) {
+                 words[i]=text;
+                  i++;
+              }
+
+          }
+          else {
+              cout<<"warning: line "<<line<<"skipped"<<text<<endl;
+          }
+      }
+    return i;
+}
