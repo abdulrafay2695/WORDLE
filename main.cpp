@@ -1,6 +1,8 @@
 #include<iostream>
 #include<string>
 #include<fstream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 const int maxWords=594;
@@ -58,32 +60,58 @@ bool isInList(string word, string words[], int count) {
     return false;
 }
 int loadwords(string filename ,string words[]) {
+
     ifstream infile(filename);
     if (!infile) {
         cout<<"Unable to open file"<<endl;
-        return 0;
+         return 0;
     }
     int i=0;
     int line=0;
     string text;
-    while (getline(infile,text)) {
-        line++;
-        text=trimword(text);
-        text=toUpperWord(text);
-        if (text=="") {
-            continue;
-        }
-        if (isfiveletters(text)) {
-            if (line<=maxWords) {
-                words[i]=text;
-                i++;
-            }
+      while (getline(infile,text)) {
+          line++;
+          text=trimword(text);
+         text=toUpperWord(text);
+          if (text=="") {
+              continue;
+          }
+          if (isfiveletters(text)) {
+              if (line<=maxWords) {
+                 words[i]=text;
+                  i++;
+              }
 
-        }
-        else {
-            cout<<"warning: line "<<line<<"skipped"<<text<<endl;
-        }
-    }
+          }
+          else {
+              cout<<"warning: line "<<line<<"skipped"<<text<<endl;
+          }
+      }
     return i;
 }
+
+string pickRandomWord(string words[], int count) {
+    int i = rand() % count;
+    return words[i];
+}
+
+string chooseAnswer(string words[], int count) {
+    string answer;
+    while (true) {
+        cout<<" Enter a test answer (or press Enter for random): "<<endl;
+        getline(cin,answer);
+        answer=toUpperWord(answer);
+        answer=trimword(answer);
+        if (answer == "") {
+            return pickRandomWord(words,count);
+        }
+
+        if (isfiveletters(answer) && isInList(answer,words,count)) {
+            return answer;
+        }
+
+        cout<<"Not a valid word, Try again."<<endl;
+    }
+}
+
 
