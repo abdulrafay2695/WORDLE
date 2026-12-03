@@ -95,4 +95,23 @@ string pickRandomWord(string words[], int count) {
     return words[i];
 }
 
+string chooseAnswer(string words[], int count) {
+    string answer;
+    while (true) {
+        cout<<" Enter a test answer (or press Enter for random): "<<endl;
+        getline(cin,answer);
+        answer=toUpperWord(answer);
+        answer=trimword(answer);
+        if (answer == "") {
+            return pickRandomWord(words,count);
+        }
+
+        if (isfiveletters(answer) && isInList(answer,words,count)) {
+            return answer;
+        }
+
+        cout<<"Not a valid word, Try again."<<endl;
+    }
+}
+
 
