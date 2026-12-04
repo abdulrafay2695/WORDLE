@@ -113,5 +113,28 @@ string chooseAnswer(string words[], int count) {
         cout<<"Not a valid word, Try again."<<endl;
     }
 }
+string getfeedback(string guess, string answer) {
+    string result="-----";
+    int count[26]={0};
+    for (int i=0; i<=4; i++) {
+        if (guess[i] == answer[i]) {
+            result[i]='G';
+        }
+        else {
+           count[answer[i]-'A']++;
+        }
+
+    }
+    for (int i=0; i<=4; i++) {
+        if (guess[i] == answer[i]) {
+            continue;
+        }
+       if (count[guess[i]-'A']>=1) {
+           result[i]='Y';
+           count[guess[i]-'A']--;
+       }
+    }
+    return result;
+}
 
 
