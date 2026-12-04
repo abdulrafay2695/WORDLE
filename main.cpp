@@ -136,6 +136,34 @@ string getfeedback(string guess, string answer) {
     }
     return result;
 }
+string getValidGuess(string words[], int count) {
+    string guess;
+    while (true) {
+    getline(cin,guess);
+    guess=trimword(guess);
+    guess=toUpperWord(guess);
+        if (guess == "") {
+            cout<<"Guess again"<<endl;
+            continue;
+        }
+
+        if (guess.length() > 5 or guess.length() < 5) {
+            cout<<"Guess must be five letters "<<endl;
+            continue;
+        }
+
+        if (!isInList(guess,words,count)) {
+            cout<<"Not a valid word, Try again"<<endl;
+            continue;
+        }
+
+        if (!isfiveletters(guess)) {
+            cout<<"Letters only, please."<<endl;
+            continue;
+        }
+        return guess;
+    }
+}
 
 
 
