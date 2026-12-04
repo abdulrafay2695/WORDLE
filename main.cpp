@@ -165,6 +165,14 @@ string getValidGuess(string words[], int count) {
     }
 }
 
+void showBoard(string guesses[], string results[], int turns) {
+    for (int i =0; i<turns ;i++) {
+        cout<<guesses[i]<<endl;
+        cout<<results[i]<<endl;
+    }
+}
+
+
 
 
 
