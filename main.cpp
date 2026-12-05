@@ -5,7 +5,8 @@
 #include <ctime>
 using namespace std;
 
-const int maxWords=594;
+const int maxWords=15000;
+string wordList[maxWords];
 
 string trimword(string s){
 int start=0 ;
@@ -17,7 +18,7 @@ for (int i=0; i<s.length(); i++) {
         break;
     }
 }
-for (int i=s.length(); i>=0; i--) {
+for (int i=s.length()-1 ; i>=0; i--) {
     if (s[i] != ' '&& s[i] != '\t'&& s[i] != '\r') {
         end = i;
         break;
@@ -77,14 +78,14 @@ int loadwords(string filename ,string words[]) {
               continue;
           }
           if (isfiveletters(text)) {
-              if (line<=maxWords) {
+              if (i<=maxWords) {
                  words[i]=text;
                   i++;
               }
 
           }
           else {
-              cout<<"warning: line "<<line<<"skipped"<<text<<endl;
+              cout<<"warning: line "<<line<<" skipped: "<<text<<endl;
           }
       }
     return i;
@@ -152,15 +153,16 @@ string getValidGuess(string words[], int count) {
             continue;
         }
 
+        if (!isfiveletters(guess)) {
+            cout<<"Letters only, please."<<endl;
+            continue;
+        }
+
         if (!isInList(guess,words,count)) {
             cout<<"Not a valid word, Try again"<<endl;
             continue;
         }
 
-        if (!isfiveletters(guess)) {
-            cout<<"Letters only, please."<<endl;
-            continue;
-        }
         return guess;
     }
 }
@@ -193,6 +195,20 @@ int playGame(string answer,string words[], int count) {
     return 0;
 }
 
+int main() {
+    int count = loadwords("words.txt",wordList);
+    if (count == 0) {
+        cout<<"No valid words found. Cannot start the game."<<endl;
+        return 0;
+    }
+    srand(time(0));
+
+    string answer = chooseAnswer(wordList,count);
+
+    playGame(answer,wordList,count);
+    return 0;
+
+}
 
 
 
