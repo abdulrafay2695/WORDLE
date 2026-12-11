@@ -173,24 +173,64 @@ void showBoard(string guesses[], string results[], int turns) {
         cout<<results[i]<<endl;
     }
 }
+
+void showKeyboard(char keys[]) {
+    for (int i=0; i<26; i++) {
+        char letter = 'A'+i;
+        cout<<letter<<keys[i]<<" ";
+    }
+     cout<<endl;
+}
+
+void updateKeyboard(char keys[], string guess, string result) {
+    for (int i=0; i<5; i++) {
+        int index = guess[i] -'A';//goes to the alphabet of guess and then subtracts it from A givng the index of the word
+        if (result[i]=='G') {
+            keys[index]=='G';
+        }
+
+        else if (result[i]=='Y') {
+            if (keys[index]!='G') {
+                keys[index]=='Y';
+            }
+        }
+
+        else {
+            if (keys[index]==' ') {
+                keys[index]='-';
+            }
+        }
+    }
+}
+
+
+
 int playGame(string answer,string words[], int count) {
     string guesses[6];
     string results[6];
+    char keys[26];
+    for (int i=0; i<26; i++) {
+        keys[i]=' ';
+    }
     for (int i=0; i<6; i++) {
         showBoard(guesses,results,i);
+        showKeyboard(keys);
         cout<<"Guess "<<i+1<<" of 6"<<endl;
        string guess =  getValidGuess(words,count);
        string result = getfeedback(guess,answer);
        guesses[i]=guess;
        results[i]=result;
+        updateKeyboard(keys,guess,result);
         if (result=="GGGGG") {
             showBoard(guesses,results,i+1);
+            showKeyboard(keys);
             cout<<"You won in "<<i+1<<" guesses"<<endl;
             return i+1;
         }
 
     }
     showBoard(guesses,results,6);
+    showKeyboard(keys);
     cout<<"out of guesses! The word was "<<answer<<endl;
     return 0;
 }
@@ -207,10 +247,4 @@ int main() {
 
     playGame(answer,wordList,count);
     return 0;
-
 }
-
-
-
-
-
