@@ -204,7 +204,6 @@ void updateKeyboard(char keys[], string guess, string result) {
 }
 
 
-
 int playGame(string answer,string words[], int count) {
     string guesses[6];
     string results[6];
@@ -233,6 +232,13 @@ int playGame(string answer,string words[], int count) {
     showKeyboard(keys);
     cout<<"out of guesses! The word was "<<answer<<endl;
     return 0;
+}
+
+void showMenu() {
+    cout<<"1. Play"<<endl;
+    cout<<"2. Hard mode"<<endl;
+    cout<<"3. Statistics"<<endl;
+    cout<<"0. Quit"<<endl;
 }
 
 int main() {
