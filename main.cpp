@@ -203,6 +203,51 @@ void updateKeyboard(char keys[], string guess, string result) {
     }
 }
 
+// stats[0]= games played
+// stats[1]= wins
+// stats[2]= current streak (wins in a row right now)
+// stats[3]= best streak ever
+// stats[4]= wins that took 1 guess
+// stats[5]= wins that took 2 guesses
+// stats[6]= wins that took 3 guesses
+// stats[7]= wins that took 4 guesses
+// stats[8]= wins that took 5 guesses
+// stats[9]= wins that took 6 guesses
+
+int loadstats(int stats[]) {
+    for (int i=0; i<10; i++) {
+        stats[i]=0;
+    }
+    ifstream infile("stats.txt");
+    if (!infile) {
+        return 0;
+    }
+    for (int i=0; i<10; i++) {
+        if (!infile>>stats[i]) {
+            cout<<"File is borken. Starting again"<<endl;
+        }
+        for (int j=0; j<10; j++) {
+            stats[i]=0;
+        }
+        return 0;
+    }
+}
+void updateStats(int stats[], int result) {
+    stats[0]++;
+    if (result>0) {
+        stats[1]++;
+        stats[2]++;
+        if (stats[2]>stats[3]) {
+            stats[3]=stats[2];
+        }
+        stats[3+result]++;
+    }
+    else {
+        stats[2]=0;
+    }
+}
+
+
 
 int playGame(string answer,string words[], int count) {
     string guesses[6];
