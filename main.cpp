@@ -37,6 +37,7 @@ string toUpperWord(string s) {
     }
     return result;
 }
+
 bool isfiveletters(string str) {
   str=  toUpperWord(str);
     if (str.length() == 5 ) {
@@ -60,6 +61,7 @@ bool isInList(string word, string words[], int count) {
     }
     return false;
 }
+
 int loadwords(string filename ,string words[]) {
 
     ifstream infile(filename);
@@ -78,7 +80,7 @@ int loadwords(string filename ,string words[]) {
               continue;
           }
           if (isfiveletters(text)) {
-              if (i<=maxWords) {
+              if (i<maxWords) {        //checks if there is space for another word in the array
                  words[i]=text;
                   i++;
               }
@@ -114,6 +116,7 @@ string chooseAnswer(string words[], int count) {
         cout<<"Not a valid word, Try again."<<endl;
     }
 }
+
 string getfeedback(string guess, string answer) {
     string result="-----";
     int count[26]={0};
@@ -137,6 +140,7 @@ string getfeedback(string guess, string answer) {
     }
     return result;
 }
+
 string getValidGuess(string words[], int count) {
     string guess;
     while (true) {
@@ -168,7 +172,7 @@ string getValidGuess(string words[], int count) {
 }
 
 void showBoard(string guesses[], string results[], int turns) {
-    for (int i =0; i<turns ;i++) {
+    for (int i=0; i<turns ;i++) {
         cout<<guesses[i]<<endl;
         cout<<results[i]<<endl;
     }
@@ -176,22 +180,22 @@ void showBoard(string guesses[], string results[], int turns) {
 
 void showKeyboard(char keys[]) {
     for (int i=0; i<26; i++) {
-        char letter = 'A'+i;
+        char letter = 'A'+ i ;
         cout<<letter<<keys[i]<<" ";
     }
      cout<<endl;
 }
 
-void updateKeyboard(char keys[], string guess, string result) {
+void updateKeyboard(char keys[],  string guess , string result) {
     for (int i=0; i<5; i++) {
-        int index = guess[i] -'A';//goes to the alphabet of guess and then subtracts it from A givng the index of the word
+        int index = guess[i] -'A'; //goes to the alphabet of guess and then subtracts it from A givng the index of the word
         if (result[i]=='G') {
-            keys[index]=='G';
+            keys[index]='G';
         }
 
         else if (result[i]=='Y') {
             if (keys[index]!='G') {
-                keys[index]=='Y';
+                keys[index]='Y';
             }
         }
 
@@ -223,15 +227,17 @@ int loadstats(int stats[]) {
         return 0;
     }
     for (int i=0; i<10; i++) {
-        if (!infile>>stats[i]) {
+        if (!(infile>>stats[i])) {
             cout<<"File is borken. Starting again"<<endl;
+            for (int j=0; j<10; j++) {
+                stats[j]=0;
+            }
+            return 0;
         }
-        for (int j=0; j<10; j++) {
-            stats[i]=0;
-        }
-        return 0;
     }
+    return 0;
 }
+
 void updateStats(int stats[], int result) {
     stats[0]++;
     if (result>0) {
@@ -246,6 +252,7 @@ void updateStats(int stats[], int result) {
         stats[2]=0;
     }
 }
+
 void savestats(int stats[]) {
     ofstream outfile("stats.txt");
     if (!outfile) {
@@ -258,11 +265,11 @@ void savestats(int stats[]) {
 }
 
 void showstats(int stats[]) {
-    cout<<"Games played : "<<stats[0]<<endl;
-    cout<<"Win percentage: "<<(stats[1]/stats[0])*100<<endl;
+    cout<<"Games played: "<<stats[0]<<endl;
+    cout<<"Win percentage: "<<stats[1]*100/stats[0]<<endl;
     cout<<"Current Streak: "<<stats[2]<<endl;
     cout<<"Best Streak: "<<stats[3]<<endl;
-    cout<<"Games played : "<<stats[0]<<endl;
+    cout<<"Guesses took: "<<stats[0]<<endl;
     for (int i=1; i<=6; i++) {
         cout<<i<<": "<<stats[3+i]<<endl;
     }
@@ -279,10 +286,10 @@ int playGame(string answer,string words[], int count) {
         showBoard(guesses,results,i);
         showKeyboard(keys);
         cout<<"Guess "<<i+1<<" of 6"<<endl;
-       string guess =  getValidGuess(words,count);
-       string result = getfeedback(guess,answer);
-       guesses[i]=guess;
-       results[i]=result;
+        string guess =  getValidGuess(words,count);
+        string result = getfeedback(guess,answer);
+        guesses[i]=guess;
+        results[i]=result;
         updateKeyboard(keys,guess,result);
         if (result=="GGGGG") {
             showBoard(guesses,results,i+1);
@@ -290,7 +297,6 @@ int playGame(string answer,string words[], int count) {
             cout<<"You won in "<<i+1<<" guesses"<<endl;
             return i+1;
         }
-
     }
     showBoard(guesses,results,6);
     showKeyboard(keys);
@@ -311,10 +317,16 @@ int main() {
         cout<<"No valid words found. Cannot start the game."<<endl;
         return 0;
     }
+
     srand(time(0));
 
     string answer = chooseAnswer(wordList,count);
 
-    playGame(answer,wordList,count);
-    return 0;
+    int gameresult= playGame(answer,wordList,count);
+
+    int stats[10];
+    loadstats(stats);
+    updateStats(stats,gameresult);
+    savestats(stats);
+    showstats(stats);
 }
