@@ -246,8 +246,27 @@ void updateStats(int stats[], int result) {
         stats[2]=0;
     }
 }
+void savestats(int stats[]) {
+    ofstream outfile("stats.txt");
+    if (!outfile) {
+        return ;
+    }
+    for (int i=0; i<10; i++) {
+        outfile<<stats[i]<<" "<<endl;
+    }
+    outfile.close();
+}
 
-
+void showstats(int stats[]) {
+    cout<<"Games played : "<<stats[0]<<endl;
+    cout<<"Win percentage: "<<(stats[1]/stats[0])*100<<endl;
+    cout<<"Current Streak: "<<stats[2]<<endl;
+    cout<<"Best Streak: "<<stats[3]<<endl;
+    cout<<"Games played : "<<stats[0]<<endl;
+    for (int i=1; i<=6; i++) {
+        cout<<i<<": "<<stats[3+i]<<endl;
+    }
+}
 
 int playGame(string answer,string words[], int count) {
     string guesses[6];
